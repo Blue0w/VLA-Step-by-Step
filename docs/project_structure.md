@@ -47,8 +47,11 @@ VLA-Step-by-Step/
 │   │   │   └── requirements.txt  # HDF5 读取与绘图依赖
 │   │   └── media/                # 三条红杯演示的小样本与数据许可证
 │   ├── 04_vision/
-│   │   ├── README.md             # 图片预处理、视觉编码与空间 token
-│   │   └── demo.py               # 展示图片处理过程和视觉特征形状
+│   │   ├── 视觉编码.md           # 图片预处理、卷积直觉与 8×8 空间视觉 token
+│   │   ├── experiment.md         # 卷积小图直觉与红杯视觉 token 对照实验说明
+│   │   ├── lab/
+│   │   │   └── demo.py           # Python 实验入口（预留）
+│   │   └── media/                # 本章视觉特征可视化素材
 │   ├── 05_language/
 │   │   ├── README.md             # 分词、词表、嵌入、词序与填充掩码
 │   │   └── demo.py               # 将左右指令转换成语言 token
