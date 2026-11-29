@@ -50,7 +50,9 @@ VLA-Step-by-Step/
 │   │   ├── 视觉编码.md           # 图片预处理、卷积直觉与 8×8 空间视觉 token
 │   │   ├── experiment.md         # 卷积小图直觉与红杯视觉 token 对照实验说明
 │   │   ├── lab/
-│   │   │   └── demo.py           # Python 实验入口（预留）
+│   │   │   ├── demo.py           # 绘制边缘响应、视觉网格与跨帧差分
+│   │   │   ├── colab.ipynb       # 用第 03 章样本运行视觉实验
+│   │   │   └── requirements.txt  # PyTorch 与第 03 章数据依赖
 │   │   └── media/                # 本章视觉特征可视化素材
 │   ├── 05_language/
 │   │   ├── README.md             # 分词、词表、嵌入、词序与填充掩码
