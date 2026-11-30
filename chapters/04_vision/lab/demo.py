@@ -74,7 +74,10 @@ def plot_tokens(frames: np.ndarray, steps: tuple[int, int], grid: Tensor, row: i
     # 沿最后一维（通道维 D）计算欧氏距离（L2 范数），把 (8, 8, D) 的差值压缩成 (8, 8) 的变化强度图。
     difference = torch.linalg.vector_norm(grid[1] - grid[0], dim=-1)
     max_change = difference.max().item()
-    print(f"Max token change (L2): {max_change:.4g}")
+    print(
+        f"Max token change (L2): {max_change:.4g}"
+        f"  # {grid.shape[1] * grid.shape[2]} 个格子里，两帧 {grid.shape[-1]} 维向量欧氏距离变化最大的一格"
+    )
     heatmap = axes["difference"].imshow(
         difference, extent=extent, cmap="magma", interpolation="nearest",
         vmin=0, vmax=max_change or 1.0,
@@ -145,14 +148,32 @@ def main() -> None:
     # 把展平后的视觉 Token 序列 (B, 64, D) 还原成二维网格 (B, 8, 8, D)，方便按 (row, col) 画回原图。
     grid = tokens.reshape(len(frames), *encoder.grid_size, tokens.shape[-1])
 
-    print(f"{args.demo_id}: obs[{t - 1}] → action {t}, obs[{compare_t - 1}] → action {compare_t}")
-    print(f"Raw RGB batch: {frames.shape} {frames.dtype}")
-    print(f"Prepared batch: {tuple(pixels.shape)} {pixels.dtype}")
+    print(
+        f"{args.demo_id}: obs[{t - 1}] → action {t}, obs[{compare_t - 1}] → action {compare_t}"
+        f"  # 取动作 {t} 前与动作 {compare_t} 前的画面对照"
+    )
+    print(
+        f"Raw RGB batch: {frames.shape} {frames.dtype}"
+        f"  # 原始输入：{frames.shape[0]} 帧 × 高 {frames.shape[1]} × 宽 {frames.shape[2]} × {frames.shape[3]} 个 RGB 通道 (0–255)"
+    )
+    print(
+        f"Prepared batch: {tuple(pixels.shape)} {pixels.dtype}"
+        f"  # 预处理后：通道 {pixels.shape[1]} 移到前面 (CHW)，像素缩放到 [0, 1]"
+    )
     for number, shape in enumerate(stage_shapes, start=1):
-        print(f"Conv block {number}: {shape}")
-    print(f"Feature grid (B, H, W, D): {tuple(grid.shape)}")
-    print(f"Visual tokens (B, N, D): {tuple(tokens.shape)}")
-    print(f"Selected token {args.row * encoder.grid_size[1] + args.col} at ({args.row}, {args.col}):")
+        print(f"Conv block {number}: {shape}  # 第 {number} 层：{shape[1]} 个卷积核，输出 {shape[1]} 张 {shape[2]}×{shape[3]} 特征图")
+    print(
+        f"Feature grid (B, H, W, D): {tuple(grid.shape)}"
+        f"  # 网格视角：{grid.shape[0]} 帧 × {grid.shape[1]} 行 × {grid.shape[2]} 列 × 每格 {grid.shape[3]} 维"
+    )
+    print(
+        f"Visual tokens (B, N, D): {tuple(tokens.shape)}"
+        f"  # 序列接口：{tokens.shape[0]} 帧 × {tokens.shape[1]} 个视觉 Token × 每个 {tokens.shape[2]} 维"
+    )
+    print(
+        f"Selected token {args.row * encoder.grid_size[1] + args.col} at ({args.row}, {args.col}):"
+        f"  # 第 {args.row} 行第 {args.col} 列（两行分别对应两帧的 {tokens.shape[2]} 维向量，0.0000 为 ReLU 置零）"
+    )
     print(grid[:, args.row, args.col])
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
