@@ -29,9 +29,12 @@ def plot_edges(row: int, col: int, output: Path) -> None:
     image[row : row + SQUARE_SIZE, col : col + SQUARE_SIZE] = 1
     # 这两个手写的核对应笔记里的例子。每个核分别产生一张响应图。
     kernels = torch.tensor([
-        [[1., 1., 1.], [0., 0., 0.], [-1., -1., -1.]],
-        [[1., 0., -1.], [1., 0., -1.], [1., 0., -1.]],
+        [[1., 1., 1.], [0., 0., 0.], [-1., -1., -1.]],  # 横向边缘核：上正下负，专门响应水平边界
+        [[1., 0., -1.], [1., 0., -1.], [1., 0., -1.]],  # 竖向边缘核：左正右负，专门响应垂直边界
     ])
+    # F.conv2d 要求输入是 (B, C_in, H, W)、卷积核是 (C_out, C_in, kH, kW)。
+    # image[None, None] 补出批次和通道维 → (1, 1, 24, 24)；kernels[:, None] 补出输入通道维 → (2, 1, 3, 3)。
+    # 默认 stride=1，配合 padding=1 在四周补 1 圈 0，输出仍保持 24×24，边界像素与原图一一对齐。
     horizontal, vertical = F.conv2d(image[None, None], kernels[:, None], padding=1)[0]
     figure, axes = plt.subplots(1, 3, figsize=(9, 3), layout="constrained")
     axes[0].imshow(image, cmap="gray", vmin=0, vmax=1, interpolation="nearest")
@@ -68,6 +71,7 @@ def plot_tokens(frames: np.ndarray, steps: tuple[int, int], grid: Tensor, row: i
         axis.set_yticks([])
 
     # 在相同位置比较两帧的向量。颜色越亮，表示这个格子的向量变化越大。
+    # 沿最后一维（通道维 D）计算欧氏距离（L2 范数），把 (8, 8, D) 的差值压缩成 (8, 8) 的变化强度图。
     difference = torch.linalg.vector_norm(grid[1] - grid[0], dim=-1)
     max_change = difference.max().item()
     print(f"Max token change (L2): {max_change:.4g}")
@@ -138,6 +142,7 @@ def main() -> None:
         tokens = encoder(pixels)
     for hook in hooks:
         hook.remove()
+    # 把展平后的视觉 Token 序列 (B, 64, D) 还原成二维网格 (B, 8, 8, D)，方便按 (row, col) 画回原图。
     grid = tokens.reshape(len(frames), *encoder.grid_size, tokens.shape[-1])
 
     print(f"{args.demo_id}: obs[{t - 1}] → action {t}, obs[{compare_t - 1}] → action {compare_t}")
