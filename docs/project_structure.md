@@ -55,8 +55,11 @@ VLA-Step-by-Step/
 │   │   │   └── requirements.txt  # PyTorch 与第 03 章数据依赖
 │   │   └── media/                # 本章视觉特征可视化素材
 │   ├── 05_language/
-│   │   ├── README.md             # 分词、词表、嵌入、词序与填充掩码
-│   │   └── demo.py               # 将左右指令转换成语言 token
+│   │   ├── 语言编码.md           # 分词、词表、嵌入、词序与填充掩码
+│   │   ├── experiment.md         # 将左右指令转换成语言 token 实验说明
+│   │   ├── lab/
+│   │   │   └── demo.py           # Python 实验入口（预留）
+│   │   └── media/                # 本章语言特征可视化素材
 │   ├── 06_attention/
 │   │   ├── README.md             # Q/K/V、自注意力、Transformer 与多模态融合
 │   │   └── demo.py               # 注意力计算示例、融合与权重可视化

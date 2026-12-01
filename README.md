@@ -14,6 +14,7 @@ A hands-on VLA tutorial for anyone curious about embodied AI—no AI background 
 - [第 02 章 · 机械臂动作](chapters/02_action/机械臂动作.md)
 - [第 03 章 · 数据集与样本构造](chapters/03_dataset/数据集与样本构造.md)
 - [第 04 章 · 视觉编码](chapters/04_vision/视觉编码.md)
+- [第 05 章 · 语言编码](chapters/05_language/语言编码.md)
 
 ### 动手实验
 
