@@ -58,7 +58,9 @@ VLA-Step-by-Step/
 │   │   ├── 语言编码.md           # 分词、词表、嵌入、词序与填充掩码
 │   │   ├── experiment.md         # 将左右指令转换成语言 token 实验说明
 │   │   ├── lab/
-│   │   │   └── demo.py           # Python 实验入口（预留）
+│   │   │   ├── demo.py           # 打印分词与掩码，绘制词向量和位置向量
+│   │   │   ├── colab.ipynb       # 修改红杯指令并查看两张对照图
+│   │   │   └── requirements.txt  # PyTorch 和绘图依赖
 │   │   └── media/                # 本章语言特征可视化素材
 │   ├── 06_attention/
 │   │   ├── README.md             # Q/K/V、自注意力、Transformer 与多模态融合

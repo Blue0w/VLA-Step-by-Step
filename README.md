@@ -24,3 +24,4 @@ A hands-on VLA tutorial for anyone curious about embodied AI—no AI background 
 - [第 02 章 · 关节空间与任务空间对照实验](chapters/02_action/experiment.md)
 - [第 03 章 · 红杯演示查看器](chapters/03_dataset/experiment.md)
 - [第 04 章 · 从红杯画面到视觉 Token](chapters/04_vision/experiment.md)
+- [第 05 章 · 把左右指令变成语言 Token](chapters/05_language/experiment.md)
