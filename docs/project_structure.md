@@ -66,7 +66,9 @@ VLA-Step-by-Step/
 │   │   ├── 注意力与多模态融合.md  # Q/K/V、自注意力、Transformer 与三模态融合
 │   │   ├── experiment.md         # 注意力手算示例、三模态融合与视觉权重回画说明
 │   │   ├── lab/
-│   │   │   └── demo.py           # Python 实验入口（预留）
+│   │   │   ├── demo.py           # 验算 Q/K/V，绘制注意力矩阵和视觉叠图
+│   │   │   ├── colab.ipynb       # 修改掩码和 Query 并查看结果
+│   │   │   └── requirements.txt  # PyTorch 与第 03 章数据依赖
 │   │   └── media/                # 本章注意力可视化素材
 │   ├── 07_policy/
 │   │   ├── README.md             # 特征汇总、动作头与完整策略
