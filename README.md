@@ -38,16 +38,16 @@
 
 | 章节 | 主题 | 状态 | 原理笔记 | 动手实验 | 在线运行 |
 | --- | --- | --- | --- | --- | --- |
-| **00** | VLA 是什么与整体数据流 | ✅ 已完成 | [VLA是什么](chapters/00_overview/VLA是什么.md) | — | — |
-| **01** | 物理引擎、仿真环境与演示数据 | ✅ 已完成 | [仿真环境与演示数据](chapters/01_environment/仿真环境与演示数据.md) | [实验说明](chapters/01_environment/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/01_environment/lab/colab.ipynb) |
-| **02** | 机械臂动作空间、FK/IK 与动作块 | ✅ 已完成 | [机械臂动作](chapters/02_action/机械臂动作.md) | [实验说明](chapters/02_action/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/02_action/lab/colab.ipynb) |
-| **03** | HDF5 轨迹解析、样本构造与归一化 | ✅ 已完成 | [数据集与样本构造](chapters/03_dataset/数据集与样本构造.md) | [实验说明](chapters/03_dataset/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/03_dataset/lab/colab.ipynb) |
-| **04** | 视觉编码：图像变成 `8 × 8` 空间 Token | ✅ 已完成 | [视觉编码](chapters/04_vision/视觉编码.md) | [实验说明](chapters/04_vision/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/04_vision/lab/colab.ipynb) |
-| **05** | 语言编码：分词、位置编码与 Padding Mask | ✅ 已完成 | [语言编码](chapters/05_language/语言编码.md) | [实验说明](chapters/05_language/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/05_language/lab/colab.ipynb) |
-| **06** | Q/K/V 自注意力与三模态（73 Token）融合 | ✅ 已完成 | [注意力与多模态融合](chapters/06_attention/注意力与多模态融合.md) | [实验说明](chapters/06_attention/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/06_attention/lab/colab.ipynb) |
-| **07** | 特征汇总、动作头与 `VLAPolicy` 总装配 | 🚧 开发中 | [规划中](chapters/07_policy/README.md) | — | — |
-| **08** | 行为克隆损失、反向传播与 4090 训练 | 🚧 开发中 | [规划中](chapters/08_training/README.md) | — | — |
-| **09** | 闭环仿真评估、左右指令对照与失败分析 | 🚧 开发中 | [规划中](chapters/09_evaluation/README.md) | — | — |
+| **00** | VLA 是什么与整体数据流 | ✅ 完成 | [VLA是什么](chapters/00_overview/VLA是什么.md) | — | — |
+| **01** | 物理引擎、仿真环境与演示数据 | ✅ 完成 | [仿真环境与演示数据](chapters/01_environment/仿真环境与演示数据.md) | [实验说明](chapters/01_environment/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/01_environment/lab/colab.ipynb) |
+| **02** | 机械臂动作空间、FK/IK 与动作块 | ✅ 完成 | [机械臂动作](chapters/02_action/机械臂动作.md) | [实验说明](chapters/02_action/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/02_action/lab/colab.ipynb) |
+| **03** | HDF5 轨迹解析、样本构造与归一化 | ✅ 完成 | [数据集与样本构造](chapters/03_dataset/数据集与样本构造.md) | [实验说明](chapters/03_dataset/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/03_dataset/lab/colab.ipynb) |
+| **04** | 视觉编码：图像变成 `8 × 8` 空间 Token | ✅ 完成 | [视觉编码](chapters/04_vision/视觉编码.md) | [实验说明](chapters/04_vision/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/04_vision/lab/colab.ipynb) |
+| **05** | 语言编码：分词、位置编码与 Padding Mask | ✅ 完成 | [语言编码](chapters/05_language/语言编码.md) | [实验说明](chapters/05_language/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/05_language/lab/colab.ipynb) |
+| **06** | Q/K/V 自注意力与三模态（73 Token）融合 | ✅ 完成 | [注意力与多模态融合](chapters/06_attention/注意力与多模态融合.md) | [实验说明](chapters/06_attention/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/06_attention/lab/colab.ipynb) |
+| **07** | 特征汇总、动作头与 `VLAPolicy` 总装配 | 🚧 开发 | [规划中](chapters/07_policy/README.md) | — | — |
+| **08** | 行为克隆损失、反向传播与 4090 训练 | 🚧 开发 | [规划中](chapters/08_training/README.md) | — | — |
+| **09** | 闭环仿真评估、左右指令对照与失败分析 | 🚧 开发 | [规划中](chapters/09_evaluation/README.md) | — | — |
 
 ---
 
