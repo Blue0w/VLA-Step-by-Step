@@ -58,7 +58,7 @@ python chapters/04_vision/lab/demo.py
 
 ## 后续章节怎么用
 
-[`lab/demo.py`](lab/demo.py)负责读数据、打印形状和绘图。后续策略直接导入带注释的[视觉模块](../../src/vla_step/vision.py)，和本章共用同一套预处理与编码逻辑。
+[`lab/demo.py`](lab/demo.py) 负责读数据、打印形状和绘图。后续策略直接导入带注释的[视觉模块](../../src/vla_step/vision.py)，和本章共用同一套预处理与编码逻辑。
 
 ```python
 from vla_step.vision import VisionEncoder, prepare_images
@@ -69,3 +69,5 @@ tokens = encoder(pixels)               # (1, 64, 128)
 ```
 
 实验把 `token_dim` 设为 16，便于看柱状图。编码器沿行优先排 token，第 `row` 行第 `col` 列对应 `row * 8 + col`。后续注意力实验可以用这个顺序把视觉权重画回网格。
+
+[返回本章笔记](视觉编码.md) · [下一章：语言编码](../05_language/语言编码.md)

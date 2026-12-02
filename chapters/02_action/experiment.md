@@ -35,3 +35,14 @@ python chapters/02_action/lab/demo.py
 本地脚本默认的 Z 轴指令是 `0.8`。如果要复现 Colab 中 `z_command = 0.4` 的设置，运行时加上 `--z-command 0.4`。
 
 无图形桌面时沿用第 01 章的 `xvfb-run` 和渲染配置。脚本将四张对照图保存到 `outputs/chapter02/`。
+
+## 代码在哪儿
+
+| 文件 | 职责 |
+| --- | --- |
+| [`lab/demo.py`](lab/demo.py) | 执行关节空间与任务空间两组试验，打印关节角和末端位移变化并保存对照图。 |
+| [`environment.py`](../../src/vla_step/environment.py) | 复用第 01 章的环境封装，通过 `controller` 参数切换控制器。 |
+| [`lab/colab.ipynb`](lab/colab.ipynb) | 安装云端依赖，调用同一份 Python demo 并并排显示对照图。 |
+| [`requirements.txt`](../01_environment/lab/requirements.txt) | 与第 01 章共用的仿真依赖版本。 |
+
+[返回本章笔记](机械臂动作.md) · [下一章：数据集与样本构造](../03_dataset/数据集与样本构造.md)

@@ -60,3 +60,5 @@ language_tokens = encoder(token_ids)  # (1, 8, 128)
 ```
 
 第 06 章将语言 token 与视觉 token 拼接，并用 `padding_mask` 屏蔽语言序列中的填充位置。
+
+[返回本章笔记](语言编码.md) · [下一章：注意力与多模态融合](../06_attention/注意力与多模态融合.md)

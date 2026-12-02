@@ -1,4 +1,4 @@
-# 实验：打开红杯场景，执行一步动作
+# 第 01 章实验 · 打开红杯场景，执行一步动作
 
 ## 预期效果
 
@@ -82,4 +82,4 @@ LIBERO 首次运行可能询问是否自定义数据目录，选 `n` 使用默�
 | [`lab/colab.ipynb`](lab/colab.ipynb) | 安装云端依赖，调用同一份 Python demo，再把截图显示在 Notebook 里。 |
 | [`lab/requirements.txt`](lab/requirements.txt) | 记录 Python demo 和 Colab 共用的依赖版本。 |
 
-[返回本章笔记](仿真环境与演示数据.md) · [下一章：动作表示](../02_action/机械臂动作.md)
+[返回本章笔记](仿真环境与演示数据.md) · [下一章：机械臂动作](../02_action/机械臂动作.md)

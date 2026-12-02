@@ -33,4 +33,6 @@ python chapters/03_dataset/lab/demo.py --t -2 --horizon 4
 
 [本章 HDF5 小样本](media/libero90-red-mug-left-sample.hdf5)保留官方「红杯放左盘」任务的 `demo_0`、`demo_1`、`demo_2`，分别有 127、143、161 步。图像、状态和动作数组保留原值并用 gzip 压缩。小样本省去了模型 XML 等回放配置，用于读取、可视化和构造样本。 [LIBERO 原始演示](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate_demo.hdf5) · [数据许可证 Apache-2.0](media/LICENSE-LIBERO.txt)
 
-[`lab/demo.py`](lab/demo.py)负责打印和绘图，[`src/vla_step/dataset.py`](../../src/vla_step/dataset.py)负责读取样本、划分轨迹与计算统计量，供后续训练章节使用。
+[`lab/demo.py`](lab/demo.py) 负责打印和绘图，[`src/vla_step/dataset.py`](../../src/vla_step/dataset.py) 负责读取样本、划分轨迹与计算统计量，供后续训练章节使用。
+
+[返回本章笔记](数据集与样本构造.md) · [下一章：视觉编码](../04_vision/视觉编码.md)
