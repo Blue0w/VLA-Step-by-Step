@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤖 VLA-Step-by-Step
+<img src="assets/logo.png" width="720" alt="VLA Step by Step" />
 
 **从零手搭你的第一个视觉-语言-动作（VLA）模型 —— 非 AI 专业也能看懂的具身智能动手教程**
 
