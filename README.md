@@ -10,8 +10,8 @@
 
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Progress](https://img.shields.io/badge/Progress-Ch00--Ch06%20Ready-brightgreen.svg)](#-学习路线与实验入口)
-[![Hardware](https://img.shields.io/badge/Ch01--Ch06-Free%20Colab%20CPU-orange.svg)](#-学习路线与实验入口)
+[![Progress](https://img.shields.io/badge/Progress-Ch00--Ch07%20Ready-brightgreen.svg)](#-学习路线与实验入口)
+[![Hardware](https://img.shields.io/badge/Ch01--Ch07-Free%20Colab%20CPU-orange.svg)](#-学习路线与实验入口)
 [![Target](https://img.shields.io/badge/Training%20Target-Single%20RTX%204090-purple.svg)](docs/project_structure.md)
 
 <br>
@@ -29,7 +29,7 @@
 市面上大多数 VLA 资料要么只停留在论文解读，要么一上来就是几千行难以拆解的大模型代码。**VLA-Step-by-Step** 采用「先看直观现象 → 再拆模块代码 → 最后闭环训练」的路线：
 
 - **🎯 一条主线贯通到底**：全程围绕 LIBERO 红杯任务，只把指令里的 `left` 换成 `right`，验证模型是否真的「看懂画面 + 听懂语言」。
-- **💻 前 6 章零显卡门槛**：不需要 GPU！所有基础模块（仿真、动作、数据集、视觉、语言、注意力融合）均可在 **免费 Colab CPU** 或普通笔记本上一键运行并生成可视化图表。
+- **💻 前 7 章零显卡门槛**：不需要 GPU！所有模块（仿真、动作、数据集、视觉、语言、注意力融合与完整策略装配）均可在 **免费 Colab CPU** 或普通笔记本上一键运行并生成可视化图表。
 - **🔍 把“黑盒”画给你看**：从卷积边缘响应、`8 × 8` 视觉网格、词向量位置对比到 `73 × 73` 三模态注意力叠图，每一步都能肉眼验证对不对。
 - **🧱 拒绝一次性 Notebook**：所有正式组件沉淀在 [`src/vla_step/`](src/vla_step)，章节实验直接导入复用，最终无缝拼成可训练、可闭环评估的完整 VLA 策略。
 
@@ -37,7 +37,7 @@
 
 ## 🗺️ 学习路线与实验入口
 
-> **当前进度**：已完成 **第 00–06 章**全部原理笔记、Colab/本地实验与核心模块（覆盖环境、动作、数据、视觉、语言、注意力融合）；正在推进 **第 07–09 章**策略装配、单卡 RTX 4090 训练与仿真闭环评估。
+> **当前进度**：已完成 **第 00–07 章**全部原理笔记、Colab/本地实验与核心模块（覆盖环境、动作、数据、视觉、语言、注意力融合与完整策略装配）；正在推进 **第 08–09 章**单卡 RTX 4090 训练与仿真闭环评估。
 
 | 章节 | 主题 | 状态 | 原理笔记 | 动手实验 | 在线运行 |
 | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@
 | **04** | 视觉编码：图像变成 `8 × 8` 空间 Token | ✅ 完成 | [视觉编码](chapters/04_vision/视觉编码.md) | [实验说明](chapters/04_vision/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/04_vision/lab/colab.ipynb) |
 | **05** | 语言编码：分词、位置编码与 Padding Mask | ✅ 完成 | [语言编码](chapters/05_language/语言编码.md) | [实验说明](chapters/05_language/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/05_language/lab/colab.ipynb) |
 | **06** | Q/K/V 自注意力与三模态（73 Token）融合 | ✅ 完成 | [注意力与多模态融合](chapters/06_attention/注意力与多模态融合.md) | [实验说明](chapters/06_attention/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/06_attention/lab/colab.ipynb) |
-| **07** | 特征汇总、动作头与 `VLAPolicy` 总装配 | 🚧 开发 | [规划中](chapters/07_policy/README.md) | — | — |
+| **07** | Action Queries、动作头与 `VLAPolicy` 总装配 | ✅ 完成 | [策略与动作头](chapters/07_policy/策略与动作头.md) | [实验说明](chapters/07_policy/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/07_policy/lab/colab.ipynb) |
 | **08** | 行为克隆损失、反向传播与 4090 训练 | 🚧 开发 | [规划中](chapters/08_training/README.md) | — | — |
 | **09** | 闭环仿真评估、左右指令对照与失败分析 | 🚧 开发 | [规划中](chapters/09_evaluation/README.md) | — | — |
 
@@ -56,7 +56,7 @@
 
 ## 🧩 整体数据流与代码复用
 
-本教程所有正式模型与环境接口统一维护在 [`src/vla_step/`](src/vla_step)，目前已完成前 6 章全部核心组件：
+本教程所有正式模型与环境接口统一维护在 [`src/vla_step/`](src/vla_step)，目前已完成前 7 章全部核心组件（完整模型前向已打通）：
 
 ```text
 相机画面 (B, 128, 128, 3) ──▶ vision.py    ──▶ 视觉 Token (B, 64, D)

@@ -71,8 +71,12 @@ VLA-Step-by-Step/
 │   │   │   └── requirements.txt  # PyTorch 与第 03 章数据依赖
 │   │   └── media/                # 本章注意力可视化素材
 │   ├── 07_policy/
-│   │   ├── README.md             # 特征汇总、动作头与完整策略
-│   │   └── demo.py               # 复用已有模块、完成一次前向计算
+│   │   ├── 策略与动作头.md        # 交叉注意力汇总、动作头、归一化还原与 VLAPolicy 装配
+│   │   ├── experiment.md         # 端到端 CPU 前向对比与 Action Query 注意力说明
+│   │   └── lab/
+│   │       ├── demo.py           # 统计参数量、对比左右指令动作并绘制交叉注意力
+│   │       ├── colab.ipynb       # 修改 K、执行步数和头编号并查看结果
+│   │       └── requirements.txt  # PyTorch 与第 03 章数据依赖
 │   ├── 08_training/
 │   │   ├── README.md             # 损失、反向传播、验证和模型保存
 │   │   └── demo.py               # 展示一次训练更新

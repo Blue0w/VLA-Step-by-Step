@@ -8,8 +8,8 @@
 
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Progress](https://img.shields.io/badge/Progress-Ch00--Ch06%20Ready-brightgreen.svg)](#-roadmap--colab-labs)
-[![Hardware](https://img.shields.io/badge/Ch01--Ch06-Free%20Colab%20CPU-orange.svg)](#-roadmap--colab-labs)
+[![Progress](https://img.shields.io/badge/Progress-Ch00--Ch07%20Ready-brightgreen.svg)](#-roadmap--colab-labs)
+[![Hardware](https://img.shields.io/badge/Ch01--Ch07-Free%20Colab%20CPU-orange.svg)](#-roadmap--colab-labs)
 [![Target](https://img.shields.io/badge/Training%20Target-Single%20RTX%204090-purple.svg)](docs/project_structure.md)
 
 <br>
@@ -27,7 +27,7 @@
 Most VLA resources either stay at high-level paper summaries or throw thousands of lines of monolithic model code at you. **VLA-Step-by-Step** follows a **"visual intuition first → modular PyTorch code → closed-loop training"** path:
 
 - **🎯 One Concrete End-to-End Task**: Everything centers on LIBERO's red mug task—swapping just one word (`left` vs. `right`) verifies whether the model actually sees the scene and follows language.
-- **💻 Zero-GPU Friendly (Ch01–Ch06)**: No GPU required to learn the fundamentals! Every completed chapter runs on **free Google Colab (CPU)** or a regular laptop in one click.
+- **💻 Zero-GPU Friendly (Ch01–Ch07)**: No GPU required to build and inspect the full model! Every module through end-to-end policy assembly runs on **free Google Colab (CPU)** or a regular laptop in one click.
 - **🔍 Inspect Every "Black Box" Visually**: From edge-detection kernels and `8 × 8` visual token grids to word/position heatmaps and `73 × 73` multimodal attention overlays—every stage produces plots you can verify by eye.
 - **🧱 Clean, Modular Engineering Code**: Reusable modules live in [`src/vla_step/`](src/vla_step) (English docstrings & English terminal logs/plots) and are imported directly across labs, culminating in a trainable policy.
 
@@ -37,7 +37,7 @@ Most VLA resources either stay at high-level paper summaries or throw thousands 
 
 ## 🗺️ Roadmap & Colab Labs
 
-> **Current Status**: **Chapters 00–06** (notes, Colab/local labs, and core modules for environment, actions, dataset, vision, language, and attention fusion) are **complete and runnable**. **Chapters 07–09** (policy assembly, single-RTX-4090 behavior cloning, and closed-loop evaluation) are under active development.
+> **Current Status**: **Chapters 00–07** (notes, Colab/local labs, and core modules through end-to-end `VLAPolicy` assembly) are **complete and runnable**. **Chapters 08–09** (single-RTX-4090 behavior cloning and closed-loop evaluation) are under active development.
 
 | Ch | Topic | Status | Notes (ZH) | Lab Guide (ZH) | Run Online |
 | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Most VLA resources either stay at high-level paper summaries or throw thousands 
 | **04** | Vision Encoder: RGB to `8 × 8` Spatial Tokens | ✅ Ready | [视觉编码](chapters/04_vision/视觉编码.md) | [Lab Guide](chapters/04_vision/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/04_vision/lab/colab.ipynb) |
 | **05** | Language Encoder: Tokens, Pos Emb & Mask | ✅ Ready | [语言编码](chapters/05_language/语言编码.md) | [Lab Guide](chapters/05_language/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/05_language/lab/colab.ipynb) |
 | **06** | Q/K/V Self-Attention & 73-Token Fusion | ✅ Ready | [注意力与多模态融合](chapters/06_attention/注意力与多模态融合.md) | [Lab Guide](chapters/06_attention/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/06_attention/lab/colab.ipynb) |
-| **07** | Readout, Action Head & `VLAPolicy` Assembly | 🚧 WIP | [Planned](chapters/07_policy/README.md) | — | — |
+| **07** | Action Queries, Action Head & `VLAPolicy` | ✅ Ready | [策略与动作头](chapters/07_policy/策略与动作头.md) | [Lab Guide](chapters/07_policy/experiment.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Blue0w/VLA-Step-by-Step/blob/main/chapters/07_policy/lab/colab.ipynb) |
 | **08** | Behavior Cloning Loss & RTX 4090 Training | 🚧 WIP | [Planned](chapters/08_training/README.md) | — | — |
 | **09** | Closed-Loop Sim Eval & Language Control | 🚧 WIP | [Planned](chapters/09_evaluation/README.md) | — | — |
 
@@ -56,7 +56,7 @@ Most VLA resources either stay at high-level paper summaries or throw thousands 
 
 ## 🧩 Data Flow & Reusable Modules
 
-All core model and environment modules live in [`src/vla_step/`](src/vla_step) (Chapters 01–06 modules are already implemented):
+All core model and environment modules live in [`src/vla_step/`](src/vla_step) (Chapters 01–07 modules are already implemented):
 
 ```text
 Camera RGB (B, 128, 128, 3) ──▶ vision.py    ──▶ Vision Tokens (B, 64, D)
