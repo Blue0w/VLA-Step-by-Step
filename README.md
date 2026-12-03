@@ -2,11 +2,14 @@
 
 <img src="assets/logo.png" width="720" alt="VLA Step by Step" />
 
+[![简体中文](https://img.shields.io/badge/语言-简体中文-blue.svg)](README.md) [![English](https://img.shields.io/badge/Lang-English-lightgrey.svg)](README_EN.md)
+
 **从零手搭你的第一个视觉-语言-动作（VLA）模型 —— 非 AI 专业也能看懂的具身智能动手教程**
 
 *Build, train, and simulate your own Vision-Language-Action (VLA) model from scratch—visual intuition, modular PyTorch code, and free Colab CPU labs.*
 
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-blue.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Progress](https://img.shields.io/badge/Progress-Ch00--Ch06%20Ready-brightgreen.svg)](#-学习路线与实验入口)
 [![Hardware](https://img.shields.io/badge/Ch01--Ch06-Free%20Colab%20CPU-orange.svg)](#-学习路线与实验入口)
 [![Target](https://img.shields.io/badge/Training%20Target-Single%20RTX%204090-purple.svg)](docs/project_structure.md)
@@ -84,4 +87,6 @@
 
 ---
 
-如果这个教程帮到了你，欢迎点个 ⭐ **Star** 关注后续第 07–09 章的完整训练与闭环评估更新！
+## 📄 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。如果这个教程帮到了你，欢迎点个 ⭐ **Star** 关注后续第 07–09 章的完整训练与闭环评估更新！
